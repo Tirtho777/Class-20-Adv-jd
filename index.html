@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Game</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <!-- 1st screen starts here -->
+    <section class="card" id="fstScreen">
+      <div class="card-content">
+        <h1>Wanna Play game?</h1>
+
+        <form class="game-form">
+          <input
+            type="text"
+            class="name-input"
+            placeholder="What is your name"
+            aria-label="What is your name"
+            id="nameInput"
+          />
+
+          <button id="startBtn" type="button" class="start-btn">Start Game</button>
+        </form>
+
+        <div class="alert-box" role="alert" id="errorMsg" hidden>
+          Name Is Missing
+        </div>
+      </div>
+    </section>
+    <!-- 1st screen ends here -->
+
+    <!-- 2nd screen starts here -->
+    <section class="card" id="sndScreen">
+      <div class="card-content">
+        <h1 id="playerName"></h1>
+
+        <form class="game-form">
+          <input
+            type="text"
+            class="name-input"
+            placeholder="Give a number"
+            aria-label="Give a number"
+            id="playerOneScreen"
+          />
+
+          <button id="letsPlayBtn" type="button" class="start-btn">Let’s Play</button>
+        </form>
+
+        <div class="alert-box" role="alert" id="playerOneScreenErrorMsg" hidden>
+          Please give a number
+        </div>
+      </div>
+    </section>
+    <!-- 2nd screen ends here -->
+
+    <!-- 3rd screen starts here -->
+    <section class="card" id="thirdScreen">
+      <div class="card-content">
+        <h1 id="playerTwoTitle">Player-2 Name</h1>
+
+        <form class="game-form">
+          <input
+            type="text"
+            class="name-input"
+            placeholder="What is your name"
+            aria-label="What is your name"
+            id="playerTwoScreen"
+          />
+
+          <button id="letsPlayBtnTwo" type="button" class="start-btn">Start Game</button>
+        </form>
+
+        <div class="alert-box" role="alert" id="playerTwoScreenErrorMsg" hidden>
+          Name Is Missing
+        </div>
+      </div>
+    </section>
+    <!-- 3rd screen ends here -->
+    <!-- 4th screen start here -->
+    <section class="card" id="fourthScreen">
+      <div class="card-content">
+        <h1 id="playerOneName">  </h1>
+
+        <form class="game-form">
+          <input
+            type="text"
+            class="name-input"
+            placeholder="Guess a number"
+            aria-label="Guess a number"
+            id="playerThreeScreen"
+          />
+
+          <button id="letsPlayBtnThree" type="button" class="start-btn">Guess</button>
+        </form>
+
+        <div class="alert-box" role="alert" id="playerthreeScreenErrorMsg" hidden>
+          Guess a number
+        </div>
+      </div>
+    </section>
+    <!-- 4th screen ends here -->
+    <!-- 5th screen starts here -->
+    <section class="card" id="fifthScreen">
+      <div class="card-content">
+        <h1 id="gameOverText">Congratulations, You are the winner.</h1>
+      </div>
+    </section>
+    <!-- 5th screen ends here -->
+<!-- 6th screen starts here -->
+    <section class="card" id="sixthScreen">
+      <div class="card-content">
+        <h1 id="gameOverText">Ohh no, You have lost.</h1>
+      </div>
+    </section>
+    <!-- 6th screen ends here -->
+
+
+
+  </main>
+
+  <script src="./js/script.js"></script>
+</body>
+</html>
