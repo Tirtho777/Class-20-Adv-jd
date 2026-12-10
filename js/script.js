@@ -24,6 +24,8 @@ let playerthreeScreenErrorMsg = document.getElementById('playerthreeScreenErrorM
 let fifthScreen = document.getElementById('fifthScreen');
 let sixthScreen = document.getElementById('sixthScreen');
 
+let chanceText = document.getElementById('chanceText');
+let chance = 3;
 // 1st screen starts here
 
 startBtn.addEventListener("click", () => {
@@ -75,14 +77,24 @@ letsPlayBtnThree.addEventListener("click", () => {
         playerthreeScreenErrorMsg.style.display = "block";
     } else {
         playerthreeScreenErrorMsg.style.display = "none";
-        fourthScreen.style.display = "none";
 
+        // নম্বর মিলে গেলে সরাসরি জিতে যাবে
         if (playerOneScreen.value === playerThreeScreen.value) {
+            fourthScreen.style.display = "none";
             fifthScreen.style.display = "block";
             sixthScreen.style.display = "none";
         } else {
-            sixthScreen.style.display = "block";
-            fifthScreen.style.display = "none";
+            // নম্বর না মিললে প্রথমে ৩ দেখাবে, এরপর প্রতিবার ১ করে কমবে
+            chanceText.innerText = "Chance left: " + chance;
+            chance--; 
+            playerThreeScreen.value = ""; // ভুল করলে ইনপুট বক্স খালি হয়ে যাবে
+
+            // সব সুযোগ শেষ হয়ে গেলে (chance 0 এর নিচে নামলে) হেরে যাবে
+            if (chance < 0) {
+                fourthScreen.style.display = "none";
+                sixthScreen.style.display = "block";
+                fifthScreen.style.display = "none";
+            }
         }
     }
 });
